@@ -1,0 +1,9 @@
+body{
+    text-align: center;
+    margin: 6%;
+    background-color: black;
+}
+fieldset{
+    margin: 2%width;
+    background-color: blueviolet;
+}

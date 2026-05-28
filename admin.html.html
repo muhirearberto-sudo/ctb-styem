@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="script.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <style>
+        /* Basic Reset */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Container Styling */
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Form Group for spacing */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* Input Styling */
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Ensures padding doesn't increase width */
+        }
+
+        /* Button Styling */
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        /* Output area for testing */
+        #output-area {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e8f5e9;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            display: none; /* Hidden until saved */
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        /* Error styling class */
+        .error {
+            background: #f8d7da !important;
+            border: 1px solid #f5c6cb !important;
+            color: #721c24 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Admin Panel</h1>
+
+    <!-- Use <form> for better data handling -->
+    <form id="admin-form">
+        
+        <div class="form-group">
+            <label for="question-input">Question:</label>
+            <input type="text" id="question-input" placeholder="Enter question" required>
+        </div>
+
+        <div class="form-group">
+            <label for="answer1">Answer 1:</label>
+            <input type="text" id="answer1" placeholder="Answer 1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="answer2">Answer 2:</label>
+            <input type="text" id="answer2" placeholder="Answer 2" required>
+        </div>
+
+        <div class="form-group">
+            <label for="answer3">Answer 3:</label>
+            <input type="text" id="answer3" placeholder="Answer 3" required>
+        </div>
+
+        <div class="form-group">
+            <label for="answer4">Answer 4:</label>
+            <input type="text" id="answer4" placeholder="Answer 4" required>
+        </div>
+
+        <div class="form-group">
+            <label for="correct-answer">Correct Answer:</label>
+            <!-- Changed to select dropdown to prevent invalid numbers -->
+            <select id="correct-answer">
+                <option value="" disabled selected>Select Correct Answer</option>
+                <option value="1">Answer 1</option>
+                <option value="2">Answer 2</option>
+                <option value="3">Answer 3</option>
+                <option value="4">Answer 4</option>
+            </select>
+        </div>
+
+        <button type="submit" id="save-question">
+            Save Question
+        </button>
+
+    </form>
+
+    <!-- Visual feedback area -->
+    <div id="output-area"></div>
+</div>
+</div>
+<div id="questions-list">
+
+    <h2>Saved Questions</h2>
+
+    <div id="all-questions"></div>
+
+</div>
+
+<script>
+    document.getElementById('admin-form').addEventListener('submit', function(e) {
+        e.preventDefault(); // Prevent page refresh
+
+        // 1. Get values and trim whitespace
+        const question = document.getElementById('question-input').value.trim();
+        const a1 = document.getElementById('answer1').value.trim();
+        const a2 = document.getElementById('answer2').value.trim();
+        const a3 = document.getElementById('answer3').value.trim();
+        const a4 = document.getElementById('answer4').value.trim();
+        
+        // Get correct answer and convert to Number
+        const correctVal = document.getElementById('correct-answer').value;
+        const correctAnswer = parseInt(correctVal);
+
+        // 2. Validation: Check if any field is empty
+        const output = document.getElementById('output-area');
+        
+        if (!question || !a1 || !a2 || !a3 || !a4 || !correctAnswer) {
+            output.style.display = 'block';
+            output.className = 'error'; // Add red error styling
+            output.innerHTML = "<strong>Error:</strong> Please fill in all fields.";
+            return;
+        }
+
+        // 3. Create Object (Matching Quiz Game Logic)
+        const questionObj = {
+            question: question,
+            answers: [
+                { text: a1, correct: correctAnswer === 1 },
+                { text: a2, correct: correctAnswer === 2 },
+                { text: a3, correct: correctAnswer === 3 },
+                { text: a4, correct: correctAnswer === 4 }
+            ]
+        };
+
+        // 4. Save to LocalStorage
+        let questions = JSON.parse(localStorage.getItem("questions")) || [];
+        questions.push(questionObj);
+        localStorage.setItem("questions", JSON.stringify(questions));
+
+        // 5. Show Success Feedback
+        output.style.display = 'block';
+        output.className = ''; // Remove error class (revert to green)
+        output.innerHTML = `<strong>Success!</strong> Question saved.<br>
+                           Total Questions: ${questions.length}`;
+
+        // 6. Reset the form for the next question
+        document.getElementById('admin-form').reset();
+    });
+</script>
+
+</body>
+</html>

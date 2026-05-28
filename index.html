@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT Quiz System</title>
+    <link rel="stylesheet" href="script.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <h1>CBT Quiz System</h1>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-btn">
+            🌙 Dark Mode
+        </button>
+
+        <!-- START SCREEN -->
+        <div id="start-screen">
+            <input 
+                type="text" 
+                id="student-name"
+                placeholder="Enter your name"
+                autocomplete="off"
+            >
+            <button id="start-btn">
+                Start Quiz
+            </button>
+        </div>
+        </div>
+        <div id="questions-list">
+
+    <h2>Saved Questions</h2>
+
+    <div id="all-questions"></div>
+
+</div>
+
+        <!-- QUIZ BOX -->
+        <div id="quiz-box" style="display: none;">
+            
+            <div class="top-bar">
+                <div id="timer">2</div>
+            </div>
+
+            <div class="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+
+            <h2 id="question">
+                Question appears here
+            </h2>
+
+            <div id="answers">
+                <!-- Answer buttons will be injected here by JS -->
+            </div>
+
+            <button id="next-btn">
+                Next Question
+            </button>
+
+        </div>
+
+        <!-- LEADERBOARD -->
+        <div id="leaderboard">
+            <h3>Leaderboard</h3>
+            <ul id="leaderboard-list">
+                <!-- Leaderboard items will be injected here by JS -->
+            </ul>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
